@@ -21,15 +21,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      // Debug script to check if React is mounting
-      setTimeout(() => {
-        const root = document.getElementById('root');
-        if (root && root.children.length === 0) {
-          console.error('React app failed to mount');
-          root.innerHTML = '<div style="padding: 20px; color: red;">React app failed to mount. Check console for errors.</div>';
-        }
-      }, 2000);
-    </script>
   </body>
 </html>

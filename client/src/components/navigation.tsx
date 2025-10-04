@@ -49,6 +49,13 @@ export function Navigation() {
               Why NOORMME
             </button>
             <a 
+              href="/docs" 
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              data-testid="nav-docs"
+            >
+              <i className="fas fa-book mr-1"></i> Docs
+            </a>
+            <a 
               href="https://github.com/cardsorting/noormme" 
               className="text-muted-foreground hover:text-foreground transition-colors font-medium"
               data-testid="nav-github"
