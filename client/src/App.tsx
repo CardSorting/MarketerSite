@@ -9,7 +9,7 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   // Use the same base path as Vite config
-  const basePath = import.meta.env.PROD ? '/MarketerSite' : '';
+  const basePath = '';
   
   return (
     <WouterRouter base={basePath}>
