@@ -149,24 +149,12 @@ export default function Documents() {
     }
 
     try {
-      // Search through all documentation sections
-      const searchPromises = docSections.map(async (section) => {
-        try {
-          const response = await fetch(`/api/docs/${section.id}/search?q=${encodeURIComponent(query)}`);
-          if (response.ok) {
-            const content = await response.text();
-            const hasMatch = content.toLowerCase().includes(query.toLowerCase());
-            return hasMatch ? section : null;
-          }
-        } catch (error) {
-          console.error(`Error searching section ${section.id}:`, error);
-        }
-        return null;
-      });
-
-      const results = await Promise.all(searchPromises);
-      const filteredResults = results.filter((result): result is DocSection => result !== null);
-      setSearchResults(filteredResults);
+      const { searchDocs } = await import('@/lib/docs');
+      const matchingSections = searchDocs(query);
+      const results = docSections.filter(section => 
+        matchingSections.includes(section.id)
+      );
+      setSearchResults(results);
     } catch (error) {
       console.error('Error performing search:', error);
       setSearchResults([]);
@@ -194,25 +182,20 @@ export default function Documents() {
         )
       );
 
-  // Fetch documentation content
+  // Load documentation content
   useEffect(() => {
-    const fetchDocContent = async () => {
+    const loadDocContent = async () => {
       try {
-        const response = await fetch(`/api/docs/${selectedSection}/${selectedSubsection}`);
-        if (response.ok) {
-          const content = await response.text();
-          setDocContent(content);
-        } else {
-          // Fallback content for demo
-          setDocContent(getFallbackContent(selectedSection, selectedSubsection));
-        }
+        const { getDocContent } = await import('@/lib/docs');
+        const content = getDocContent(selectedSection, selectedSubsection);
+        setDocContent(content);
       } catch (error) {
-        console.error('Error fetching documentation:', error);
+        console.error('Error loading documentation:', error);
         setDocContent(getFallbackContent(selectedSection, selectedSubsection));
       }
     };
 
-    fetchDocContent();
+    loadDocContent();
   }, [selectedSection, selectedSubsection]);
 
   const getFallbackContent = (section: string, subsection: string): string => {
