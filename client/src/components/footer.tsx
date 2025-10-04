@@ -28,128 +28,158 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-300 py-20 border-t border-slate-700/50 relative overflow-hidden" data-testid="footer">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-grid-white/5"></div>
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
-      
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-12 lg:gap-16">
+    <footer className="bg-slate-900 text-white py-16 border-t border-slate-600" data-testid="footer" role="contentinfo">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-4 gap-8 lg:gap-12">
           <div className="md:col-span-1" data-testid="footer-brand">
-            <div className="relative mb-6">
-              <div className="text-3xl lg:text-4xl font-black bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-gradient-x">
+            <div className="mb-6">
+              <div className="text-2xl font-bold text-white">
                 NOORMME
               </div>
-              <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 rounded-full opacity-60"></div>
             </div>
-            <p className="text-base text-gray-300 mb-6 leading-relaxed font-medium max-w-sm">
+            <p className="text-sm text-gray-200 mb-6 leading-relaxed">
               The NO-ORM for Normies. SQLite automation so simple, anyone can use it.
             </p>
-            <div className="flex items-center space-x-4">
-              <div className="group">
-                <img src="https://img.shields.io/npm/v/noormme" alt="npm version" className="h-6 transition-transform group-hover:scale-105" />
-              </div>
-              <div className="group">
-                <img src="https://img.shields.io/npm/dm/noormme" alt="npm downloads" className="h-6 transition-transform group-hover:scale-105" />
-              </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <img 
+                src="https://img.shields.io/npm/v/noormme" 
+                alt="npm version badge showing current package version" 
+                className="h-5" 
+                loading="lazy"
+              />
+              <img 
+                src="https://img.shields.io/npm/dm/noormme" 
+                alt="npm downloads badge showing download count" 
+                className="h-5" 
+                loading="lazy"
+              />
             </div>
           </div>
           
           <div data-testid="footer-quick-links">
-            <div className="flex items-center mb-6">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mr-3">
-                <i className="fas fa-bolt text-white text-sm"></i>
-              </div>
-              <h4 className="text-lg font-bold text-white">Quick Links</h4>
-            </div>
-            <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  {link.external ? (
-                    <a href={link.href} className="group flex items-center text-gray-300 hover:text-white transition-all duration-200 text-sm font-medium" target="_blank" rel="noopener noreferrer" data-testid={`footer-link-${link.text.toLowerCase().replace(' ', '-')}`}>
-                      <span className="group-hover:translate-x-1 transition-transform">{link.text}</span>
-                      <i className="fas fa-external-link-alt ml-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                    </a>
-                  ) : (
-                    <button 
-                      onClick={() => scrollToSection(link.href.replace('#', ''))}
-                      className="group flex items-center text-gray-300 hover:text-white transition-all duration-200 text-sm font-medium text-left"
-                      data-testid={`footer-link-${link.text.toLowerCase().replace(' ', '-')}`}
-                    >
-                      <span className="group-hover:translate-x-1 transition-transform">{link.text}</span>
-                      <i className="fas fa-arrow-right ml-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+            <nav aria-label="Quick navigation links">
+              <ul className="space-y-3">
+                {quickLinks.map((link, index) => (
+                  <li key={index}>
+                    {link.external ? (
+                      <a 
+                        href={link.href} 
+                        className="block text-gray-300 hover:text-white transition-colors text-sm py-1 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        data-testid={`footer-link-${link.text.toLowerCase().replace(' ', '-')}`}
+                        aria-label={`${link.text} (opens in new tab)`}
+                      >
+                        {link.text}
+                      </a>
+                    ) : (
+                      <button 
+                        onClick={() => scrollToSection(link.href.replace('#', ''))}
+                        className="block text-gray-300 hover:text-white transition-colors text-sm text-left py-1 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded"
+                        data-testid={`footer-link-${link.text.toLowerCase().replace(' ', '-')}`}
+                        aria-label={`Navigate to ${link.text} section`}
+                      >
+                        {link.text}
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           
           <div data-testid="footer-documentation">
-            <div className="flex items-center mb-6">
-              <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mr-3">
-                <i className="fas fa-book text-white text-sm"></i>
-              </div>
-              <h4 className="text-lg font-bold text-white">Documentation</h4>
-            </div>
-            <ul className="space-y-3">
-              {docLinks.map((link, index) => (
-                <li key={index}>
-                  <a href={link.href} className="group flex items-center text-gray-300 hover:text-white transition-all duration-200 text-sm font-medium" data-testid={`footer-doc-${link.text.toLowerCase().replace(' ', '-')}`}>
-                    <span className="group-hover:translate-x-1 transition-transform">{link.text}</span>
-                    <i className="fas fa-arrow-right ml-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-semibold text-white mb-4">Documentation</h4>
+            <nav aria-label="Documentation links">
+              <ul className="space-y-3">
+                {docLinks.map((link, index) => (
+                  <li key={index}>
+                    <a 
+                      href={link.href} 
+                      className="block text-gray-300 hover:text-white transition-colors text-sm py-1 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded" 
+                      data-testid={`footer-doc-${link.text.toLowerCase().replace(' ', '-')}`}
+                      aria-label={`View ${link.text} documentation`}
+                    >
+                      {link.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           
           <div data-testid="footer-community">
-            <div className="flex items-center mb-6">
-              <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-pink-600 rounded-lg flex items-center justify-center mr-3">
-                <i className="fas fa-users text-white text-sm"></i>
-              </div>
-              <h4 className="text-lg font-bold text-white">Community</h4>
-            </div>
-            <ul className="space-y-3">
-              {communityLinks.map((link, index) => (
-                <li key={index}>
-                  <a href={link.href} className="group flex items-center text-gray-300 hover:text-white transition-all duration-200 text-sm font-medium" target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} data-testid={`footer-community-${link.text.toLowerCase().replace(' ', '-')}`}>
-                    <span className="group-hover:translate-x-1 transition-transform">{link.text}</span>
-                    <i className={`${link.external ? 'fas fa-external-link-alt' : 'fas fa-arrow-right'} ml-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity`}></i>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-semibold text-white mb-4">Community</h4>
+            <nav aria-label="Community links">
+              <ul className="space-y-3">
+                {communityLinks.map((link, index) => (
+                  <li key={index}>
+                    <a 
+                      href={link.href} 
+                      className="block text-gray-300 hover:text-white transition-colors text-sm py-1 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded" 
+                      target={link.external ? "_blank" : undefined} 
+                      rel={link.external ? "noopener noreferrer" : undefined} 
+                      data-testid={`footer-community-${link.text.toLowerCase().replace(' ', '-')}`}
+                      aria-label={link.external ? `${link.text} (opens in new tab)` : `View ${link.text}`}
+                    >
+                      {link.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
         
-        <div className="mt-16 pt-8 border-t border-slate-700/50 flex flex-col lg:flex-row justify-between items-center gap-6" data-testid="footer-bottom">
-          <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
-            <p className="text-sm text-gray-400 font-medium">
-              © 2024 NOORMME. Released under the 
-            </p>
-            <a href="https://opensource.org/licenses/MIT" className="group inline-flex items-center text-accent hover:text-accent/80 transition-colors font-semibold" data-testid="footer-license-link">
-              <span className="group-hover:underline">MIT License</span>
-              <i className="fas fa-external-link-alt ml-1 text-xs opacity-70 group-hover:opacity-100 transition-opacity"></i>
+        <div className="mt-12 pt-8 border-t border-slate-600 flex flex-col md:flex-row justify-between items-center gap-4" data-testid="footer-bottom">
+          <p className="text-sm text-gray-300 text-center md:text-left">
+            © 2024 NOORMME. Released under the 
+            <a 
+              href="https://opensource.org/licenses/MIT" 
+              className="text-accent hover:text-accent/80 hover:underline ml-1 font-medium focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded" 
+              data-testid="footer-license-link"
+              aria-label="View MIT License (opens in new tab)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MIT License
             </a>
-          </div>
-          
-          <div className="flex items-center space-x-6" data-testid="footer-social">
-            <a href="https://github.com/cardsorting/noormme" className="group relative w-10 h-10 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110" target="_blank" rel="noopener noreferrer" data-testid="footer-github">
-              <i className="fab fa-github text-gray-400 group-hover:text-white transition-colors text-lg"></i>
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            </a>
-            <a href="https://www.npmjs.com/package/noormme" className="group relative w-10 h-10 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110" target="_blank" rel="noopener noreferrer" data-testid="footer-npm">
-              <i className="fab fa-npm text-gray-400 group-hover:text-white transition-colors text-lg"></i>
-              <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            </a>
-            <a href="https://twitter.com" className="group relative w-10 h-10 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110" target="_blank" rel="noopener noreferrer" data-testid="footer-twitter">
-              <i className="fab fa-twitter text-gray-400 group-hover:text-white transition-colors text-lg"></i>
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-cyan-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            </a>
-          </div>
+          </p>
+          <nav aria-label="Social media links">
+            <div className="flex items-center space-x-4" data-testid="footer-social">
+              <a 
+                href="https://github.com/cardsorting/noormme" 
+                className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded p-1" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                data-testid="footer-github"
+                aria-label="Visit NOORMME on GitHub (opens in new tab)"
+              >
+                <i className="fab fa-github text-xl" aria-hidden="true"></i>
+              </a>
+              <a 
+                href="https://www.npmjs.com/package/noormme" 
+                className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded p-1" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                data-testid="footer-npm"
+                aria-label="View NOORMME on npm (opens in new tab)"
+              >
+                <i className="fab fa-npm text-xl" aria-hidden="true"></i>
+              </a>
+              <a 
+                href="https://twitter.com" 
+                className="text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-slate-900 rounded p-1" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                data-testid="footer-twitter"
+                aria-label="Follow NOORMME on Twitter (opens in new tab)"
+              >
+                <i className="fab fa-twitter text-xl" aria-hidden="true"></i>
+              </a>
+            </div>
+          </nav>
         </div>
       </div>
     </footer>
